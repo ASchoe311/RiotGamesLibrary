@@ -67,6 +67,19 @@ namespace RiotGamesLibrary
                             return;
                         }
                     }
+                    if (Game.GameId == "rg-teamfighttactics")
+                    {
+                        if (File.Exists(Path.Combine(RiotGame.InstallPath("rg-teamfighttactics"), "TFTClient.exe")))
+                        {
+                            var installInfo = new GameInstallationData()
+                            {
+                                InstallDirectory = RiotGame.InstallPath("rg-teamfighttactics")
+                            };
+                            InvokeOnInstalled(new GameInstalledEventArgs(installInfo));
+                            _plugin.UpdateSettings();
+                            return;
+                        }
+                    }
                     if (Game.GameId == "rg-leagueoflegends")
                     {
                         if (File.Exists(Path.Combine(RiotGame.InstallPath("rg-leagueoflegends"), "LeagueClient.exe")))
@@ -134,6 +147,10 @@ namespace RiotGamesLibrary
             if (Game.GameId == "rg-2xko")
             {
                 return "--uninstall-product=lion";
+            }
+            if (Game.GameId == "rg-teamfighttactics")
+            {
+                return "--uninstall-product=teamfighttactics";
             }
 
             return string.Empty;
@@ -246,6 +263,17 @@ namespace RiotGamesLibrary
                 if (Game.GameId == "rg-2xko")
                 {
                     if (!RiotGame.IsInstalled("rg-2xko"))
+                    {
+                        logger.Debug("Uninstall finished");
+                        InvokeOnUninstalled(new GameUninstalledEventArgs());
+                        _plugin.UpdateSettings();
+                        return;
+                    }
+
+                }
+                if (Game.GameId == "rg-teamfighttactics")
+                {
+                    if (!RiotGame.IsInstalled("rg-teamfighttactics"))
                     {
                         logger.Debug("Uninstall finished");
                         InvokeOnUninstalled(new GameUninstalledEventArgs());
