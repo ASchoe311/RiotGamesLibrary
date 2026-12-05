@@ -1,5 +1,11 @@
 ﻿AddonId: RiotGamesLibrary_91d13c6f-63d3-42ed-a100-6f811a8387ea
 Packages:
+  - Version: 2.3.3
+    RequiredApiVersion: 6.2.0
+    ReleaseDate: 2026-12-05
+    PackageUrl: https://github.com/ASchoe311/RiotGamesLibrary/releases/download/v2.3.3/RiotGamesLibrary_91d13c6f-63d3-42ed-a100-6f811a8387ea_2_3_3.pext
+    Changelog:
+          - Add support for the standalone Teamfight Tactics client
   - Version: 2.3.2
     RequiredApiVersion: 6.2.0
     ReleaseDate: 2025-10-25
